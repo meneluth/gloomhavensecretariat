@@ -128,7 +128,8 @@ export class FooterComponent implements OnInit {
     this.isDisabled = this.disabled();
 
     if (settingsManager.settings.initiativeRequired && settingsManager.settings.initiativeRoundConfirm && gameManager.game.state == GameState.draw && gameManager.game.scenario && !this.nextHint) {
-      if (gameManager.game.figures.find((figure) => figure instanceof Character && gameManager.entityManager.isAlive(figure) && !figure.absent) != undefined && gameManager.game.figures.every((figure) => !(figure instanceof Character) || !gameManager.entityManager.isAlive(figure) || figure.absent || figure.getInitiative() > 0)) {
+      const allMonsterAbilitySet = !settingsManager.settings.manualMonsterDraw || gameManager.game.monsters.every(({ability}) => ability > -1);
+      if (allMonsterAbilitySet && gameManager.game.figures.find((figure) => figure instanceof Character && gameManager.entityManager.isAlive(figure) && !figure.absent) != undefined && gameManager.game.figures.every((figure) => !(figure instanceof Character) || !gameManager.entityManager.isAlive(figure) || figure.absent || figure.getInitiative() > 0)) {
         if (!this.initiativeSetDialog) {
           this.initiativeSetDialog = this.dialog.open(ConfirmDialogComponent, {
             panelClass: ['dialog'],
@@ -320,6 +321,16 @@ export class FooterComponent implements OnInit {
     return gameManager.game.figures.some((figure) => settingsManager.settings.initiativeRequired && (figure instanceof Character && gameManager.entityManager.isAlive(figure) && !figure.absent || figure instanceof ObjectiveContainer) && figure.getInitiative() <= 0);
   }
 
+  missingMonsterAbility(): boolean {
+    if (!settingsManager.settings.initiativeRequired) {
+      return false;
+    }
+    if (!settingsManager.settings.manualMonsterDraw) {
+     return false;
+    }
+    return gameManager.game.monsters.some((monster: Monster) => monster.ability === -1);
+  }
+
   active(): boolean {
     return gameManager.game.figures.find((figure) => figure.active && !figure.off && (!(figure instanceof Character) || !figure.absent)) != undefined;
   }
@@ -349,7 +360,7 @@ export class FooterComponent implements OnInit {
   }
 
   drawDisabled(): boolean {
-    return this.empty() || this.missingInitiative() || this.battleGoals() || this.finish() || this.failed() || this.eventDraw();
+    return this.empty() || this.missingInitiative() || this.battleGoals() || this.finish() || this.failed() || this.eventDraw() || this.missingMonsterAbility();
   }
 
   nextDisabled(): boolean {
