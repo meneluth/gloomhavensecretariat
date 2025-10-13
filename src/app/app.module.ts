@@ -179,6 +179,7 @@ import { FeedbackToolComponent } from './ui/tools/feedback/feedback';
 import { FeedbackDialogComponent } from './ui/tools/feedback/feedback-dialog';
 import { ItemsCardsToolComponent } from './ui/tools/items/items-cards-tool';
 import { RandomMonsterCardsToolComponent } from './ui/tools/random-monster-cards/random-monster-cards-tool';
+import { SoundboardDirective } from './ui/tools/soundboard/soundboard.directive';
 import { AttackModifierStandaloneComponent } from './ui/tools/standalone/attackmodifier/attackmodifier-standalone';
 import { InitiativeStandaloneComponent } from './ui/tools/standalone/initiative/initiative-standalone';
 import { LootDeckStandaloneComponent } from './ui/tools/standalone/loot-deck/loot-deck-standalone';
@@ -363,6 +364,7 @@ import { TreasuresToolComponent } from './ui/tools/treasures/treasures-tool';
     SettingMenuTitleComponent,
     SettingsDebugMenuComponent,
     SettingsMenuComponent,
+    SoundboardDirective,
     StablesComponent,
     StandeeComponent,
     StatisticsDialogComponent,
