@@ -128,7 +128,8 @@ export class FooterComponent implements OnInit {
     this.isDisabled = this.disabled();
 
     if (settingsManager.settings.initiativeRequired && settingsManager.settings.initiativeRoundConfirm && gameManager.game.state == GameState.draw && gameManager.game.scenario && !this.nextHint) {
-      if (gameManager.game.figures.find((figure) => figure instanceof Character && gameManager.entityManager.isAlive(figure) && !figure.absent) != undefined && gameManager.game.figures.every((figure) => !(figure instanceof Character) || !gameManager.entityManager.isAlive(figure) || figure.absent || figure.getInitiative() > 0)) {
+      const allMonsterAbilitySet = !settingsManager.settings.manualMonsterDraw || gameManager.game.monsters.every(({ability}) => ability > -1);
+      if (allMonsterAbilitySet && gameManager.game.figures.find((figure) => figure instanceof Character && gameManager.entityManager.isAlive(figure) && !figure.absent) != undefined && gameManager.game.figures.every((figure) => !(figure instanceof Character) || !gameManager.entityManager.isAlive(figure) || figure.absent || figure.getInitiative() > 0)) {
         if (!this.initiativeSetDialog) {
           this.initiativeSetDialog = this.dialog.open(ConfirmDialogComponent, {
             panelClass: ['dialog'],
